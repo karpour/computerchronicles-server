@@ -43,7 +43,7 @@ export default class ComputerChroniclesEpisodeDb {
     }
 
     public async getAllEpisodes(): Promise<ComputerChroniclesEpisodeMetadata[]> {
-        return this.episodeCollection.find().toArray().then(array => array.map(this.stripMongoData));
+        return this.episodeCollection.find().toArray().then(array => array.map(this.stripMongoData)).then(eps => eps.sort((a, b) => (a.episodeNumber - b.episodeNumber)));
     }
 
     public async getAllArchivedEpisodes(): Promise<ComputerChroniclesEpisodeMetadata[]> {

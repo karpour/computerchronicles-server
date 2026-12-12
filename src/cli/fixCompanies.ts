@@ -1,5 +1,5 @@
-import ComputerChroniclesEpisodeDb from "./ComputerChroniclesEpisodeDb";
-import { connectToDatabase } from "./connectToDatabase";
+import ComputerChroniclesEpisodeDb from "../ComputerChroniclesEpisodeDb";
+import { connectToDatabase } from "../connectToDatabase";
 
 async function main() {
     const db = await connectToDatabase();

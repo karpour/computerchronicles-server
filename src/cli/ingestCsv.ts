@@ -1,6 +1,6 @@
 #!/usr/bin/node
 
-import readComputerChroniclesCsvItemsFile from "./ComputerChroniclesCsvItemGenerator";
+import readComputerChroniclesCsvItemsFile from "../ComputerChroniclesCsvItemGenerator";
 
 async function main() {
     if (process.argv.length != 3) {

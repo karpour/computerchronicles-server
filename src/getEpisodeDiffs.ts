@@ -34,6 +34,8 @@ export default function getEpisodeDiffs(ep1: ComputerChroniclesEpisodeMetadata, 
         diffs.push(`Random Access Host changed from ${ep1.randomAccessHost?.name} | ${ep1.randomAccessHost?.role} to ${ep2.randomAccessHost?.name} | ${ep2.randomAccessHost?.role}`);
     if (ep1.notes !== ep2.notes)
         diffs.push(`Notes changed`);
+    if (ep1.originalUrl !== ep2.originalUrl)
+        diffs.push(`Episode original URL changed`);
 
     if (ep1.isReRun && ep2.isReRun) {
     } else if (!ep1.isReRun && !ep2.isReRun) {

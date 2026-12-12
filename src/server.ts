@@ -7,9 +7,10 @@ import Users, { UserData } from "./Users";
 import AuthTokens from "./AuthTokens";
 import ComputerChroniclesCache from "./ComputerChroniclesCache";
 import cookieParser from "cookie-parser";
-import { ComputerChroniclesOriginalEpisodeMetadata, validateComputerChroniclesMetadata } from "./ComputerChroniclesEpisodeMetadata";
+import { ComputerChroniclesEpisodeMetadata, ComputerChroniclesOriginalEpisodeMetadata, ComputerChroniclesRerunEpisodeMetadata, validateComputerChroniclesMetadata } from "./ComputerChroniclesEpisodeMetadata";
 import sendDiscordChangeLogMessage from "./sendDiscordMessage";
 import getCompanyName from "./getCompanyName";
+import { triggerAsyncId } from "async_hooks";
 
 export const PORT = requireEnv("PORT");
 export const CACHE_REFRESH_IN_SECONDS = validatePositiveInteger(parseInt(requireEnv("CACHE_REFRESH_IN_SECONDS")));
@@ -23,6 +24,15 @@ export type LoginStatus = {
     userName: string;
     role: string;
 };
+
+export function getReRuns(episodeNumber: number, episodeList: ComputerChroniclesEpisodeMetadata[]): ComputerChroniclesRerunEpisodeMetadata[] {
+    return episodeList.filter((ep: ComputerChroniclesEpisodeMetadata) => ep.isReRun && (ep.reRunOf === episodeNumber)) as ComputerChroniclesRerunEpisodeMetadata[];
+}
+
+function episodeHasReRun(episodeNumber: number, episodes: ComputerChroniclesEpisodeMetadata[]) {
+    const reRuns = getReRuns(episodeNumber, episodes);
+    return reRuns.find(ep => ep.iaIdentifier) !== undefined
+}
 
 async function main() {
     const db = await connectToDatabase();
@@ -76,8 +86,45 @@ async function main() {
         res.type("text/csv");
         const eps = await episodeDb.getAllEpisodes();
         eps.forEach(ep => {
-            res.write(`CC${ep.episodeNumber},"${ep.isReRun ? 'Re-run of ' + ep.reRunOf ?? "UNKNOWN" : ep.title}",${ep.productionDate ?? ""},${ep.airingDate}\n`);
+            res.write(`CC${ep.episodeNumber},"${ep.isReRun ? 'Re-run of ' + (ep.reRunOf ?? "UNKNOWN") : ep.title}",${ep.productionDate ?? ""},${ep.airingDate}\n`);
         });
+        res.end();
+    });
+
+    app.get('/brokenepisodes.csv', async (req, res) => {
+        res.status(200);
+        res.attachment("brokenepisodes.csv");
+        res.type("text/csv");
+        const eps = await episodeDb.getAllEpisodes();
+        eps.forEach(ep => {
+            if (!ep.isReRun && (ep.issues?.audioIssues || ep.issues?.videoIssues || ep.issues?.noAudio || (!ep.isReRun && !ep.iaIdentifier))) {
+                const missing = !ep.iaIdentifier && !episodeHasReRun(ep.episodeNumber, eps);
+                const missingOriginal = !ep.iaIdentifier && episodeHasReRun(ep.episodeNumber, eps);
+                let tags: string[] = [];
+                if (missing) tags.push("missing");
+                if (missingOriginal) tags.push("missingOriginal");
+                if (ep.issues?.audioIssues) tags.push("audioIssues");
+                if (ep.issues?.videoIssues) tags.push("videoIssues");
+                if (ep.issues?.noAudio) tags.push("noAudio");
+                res.write(`${ep.episodeNumber},"${ep.title}","${tags.join(", ")}"\n`);
+            }
+        });
+        res.end();
+    });
+
+    app.get('/guestlist.csv', async (req, res) => {
+        res.status(200);
+        res.attachment("guestlist.csv");
+        res.type("text/csv");
+        const eps = await episodeDb.getAllEpisodes();
+        res.write("Episode Number,Guest Name,Role\n");
+        for (const ep of eps) {
+            if (!ep.isReRun) {
+                for (const guest of ep.guests) {
+                    res.write(`${ep.episodeNumber},"${guest.name.replace(/"/g, `""`)}","${guest.role?.replace(/"/g, `""`) ?? ""}"\n`);
+                }
+            }
+        }
         res.end();
     });
 
@@ -99,7 +146,7 @@ async function main() {
         const episodes: ComputerChroniclesOriginalEpisodeMetadata[] = (await episodeDb.getAllEpisodes())
             .filter(episode => !episode.isReRun) as ComputerChroniclesOriginalEpisodeMetadata[];
         res.contentType('text/plain');
-        
+
         const companies = new Set<string>();
         for (let ep of episodes) {
             if (!ep.isReRun) {

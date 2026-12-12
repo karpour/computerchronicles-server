@@ -1,18 +1,66 @@
 export type ComputerChroniclesGuest = {
     name: string,
-    role?: string;
-    company?:string;
+    role?: string | null;
+    organization?: string | null,
+    books?: string[] | null,
 };
 
-export function computerChroniclesGuestToString(guest?: ComputerChroniclesGuest | null): string {
-    if (guest) {
-        return `${guest.name}${guest.role ? " | " + guest.role : ""}`;
-    }
-    return "undefined";
+export type ComputerChroniclesGuestExtended = {
+    name: string,
+    description?: string,
+    links?: { label?: string, url: string; }[],
+    wikiDescription?: string | undefined,
+    wikiLink?: string | undefined,
+    episodes: { [key: number]: ComputerChroniclesGuest; };
+};
+
+
+export type ComputerChroniclesProductExtended = {
+    company?: string | undefined;
+    product: string,
+    description?: string | undefined,
+    links?: { label?: string, url: string; }[],
+    wikiDescription?: string | undefined,
+    wikiLink?: string | undefined,
+    episodes: { [key: number]: ComputerChroniclesFeaturedProduct; };
+};
+
+export type ComputerChroniclesOrganizationExtended = {
+    name: string,
+    wikiDescription?: string | undefined,
+    wikiLink?: string | undefined,
+    description?: string | undefined,
+    links?: { label?: string, url: string; }[] | undefined,
+    episodes: {
+        [key: number]: {
+            guests?: ComputerChroniclesGuest[];
+            products?: ComputerChroniclesFeaturedProduct[];
+            locations?: ComputerChroniclesLocation[];
+        };
+    };
+};
+
+export type ComputerChroniclesMapItem = {
+    epsiodeNumber: number,
+    episodeTitle: string,
+    lat: number,
+    lon: number,
+    event: string | undefined,
+    locationName: string | undefined,
+    address: string,
+};
+
+export type GeoCodes = {
+    [key: string]: { lat: number, lon: number; };
+};
+
+export function computerChroniclesGuestToString(guest: ComputerChroniclesGuest | null): string {
+    if(guest==null) return "null"
+    return `${guest.name}${guest.role ? " | " + guest.role : ""}`;
 }
 
 export type ComputerChroniclesFeaturedProduct = {
-    company?: string;
+    company?: string | null;
     product: string,
 };
 
@@ -60,6 +108,7 @@ export type ComputerChroniclesOriginalEpisodeMetadata = {
     randomAccessHost: ComputerChroniclesGuest | null,
     editedBy?: string;
     notes?: string;
+    originalUrl?: string | null;
 };
 
 export type ComputerChroniclesRerunEpisodeMetadata = {
@@ -75,11 +124,12 @@ export type ComputerChroniclesRerunEpisodeMetadata = {
     randomAccessHost: ComputerChroniclesGuest | null,
     editedBy?: string;
     notes?: string;
+    originalUrl?: string | null;
 };
 
 
 export type ComputerChroniclesEpisodeInfo = {
-    episodeNumber: number,
+    episodeNumber: ComputerChroniclesEpisodeNumber,
     title: string,
 } & ({
     isReRun: false,
@@ -89,6 +139,24 @@ export type ComputerChroniclesEpisodeInfo = {
 });
 
 export type ComputerChroniclesEpisodeMetadata = ComputerChroniclesOriginalEpisodeMetadata | ComputerChroniclesRerunEpisodeMetadata;
+
+export type ComputerChroniclesEpisodeNumber = number;
+
+export type ComputerChroniclesEpisodeIndex = { [key: number]: ComputerChroniclesEpisodeMetadata | undefined; };
+
+export function parseComputerChroniclesEpisodeNumber(epNum: string): ComputerChroniclesEpisodeNumber {
+    return parseInt(epNum);
+}
+
+
+export type ComputerChroniclesOrganizationData = {
+    wikiLink?: string;
+    wikiDescription?: string;
+};
+
+export type ComputerChroniclesOrganizations = {
+    [key: string]: ComputerChroniclesOrganizationData;
+};
 
 export function validateComputerChroniclesMetadata(metadata: unknown): ComputerChroniclesEpisodeMetadata {
     if (metadata && typeof (metadata) === 'object') {

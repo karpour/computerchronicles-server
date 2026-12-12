@@ -6,11 +6,11 @@ import { connectToDatabase } from "../connectToDatabase";
 
 const newEpisode: ComputerChroniclesEpisodeMetadata =
 {
-  "airingDate": "2000-07-18",
+  "airingDate": "",
   "productionDate": "",
-  "episodeNumber": 1744,
+  "episodeNumber": 327,
   "isReRun": true,
-  "reRunOf": 1534,
+  "reRunOf": null,
   "status": "unknown",
   "randomAccess": null,
   "randomAccessHost": null,
@@ -20,7 +20,8 @@ const newEpisode: ComputerChroniclesEpisodeMetadata =
 async function main() {
   const db = await connectToDatabase();
   const episodeDb = new ComputerChroniclesEpisodeDb(db);
-  let result = await episodeDb.updateEpisode(newEpisode, true);
+  let result = await episodeDb.insertEpisode(newEpisode);
+  
   console.log(result);
 }
 
