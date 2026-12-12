@@ -1,0 +1,66 @@
+WITF TV Schedule
+scraped from from http://web.archive.org/web/*/http://www.witf.org/tvsched.html
+
+1997-02-01 Saturday
+10:00 Computer Chronicles Sports Simulation Software
+1997-02-08 Saturday
+10:00 Computer Chronicles Cyber Dating
+1997-02-15 Saturday
+10:00 Computer Chronicles CES Special
+1997-02-22 Saturday
+10:00 Computer Chronicles Airline Magazine Software
+
+1997-06-07 Saturday
+10:00 Computer Chronicles Computer Bowl Special
+1997-06-14 Saturday
+10:00 Computer Chronicles Computer Bowl, Pt. 2
+1997-06-21 Saturday
+10:00 Computer Chronicles Internet TV
+1997-06-28 Saturday
+10:00 Computer Chronicles Wireless Computing
+
+1997-10-04 Saturday
+10:00 Computer Chronicles Internet Showcase Special
+1997-10-11 Saturday
+10:00 Computer Chronicles Push Technology Personalized News
+1997-10-18 Saturday
+10:00 Computer Chronicles Net Advertising Primer
+1997-10-25 Saturday
+10:00 Computer Chronicles Do-It-Yourself Java Tools
+
+1998-02-07 Saturday
+10:00 Computer Chronicles Best Computer Online Games
+1998-02-14 Saturday
+10:00 Computer Chronicles Home Design Software
+1998-02-21 Saturday
+10:00 Computer Chronicles Storage Solutions
+1998-02-28 Saturday
+10:00 Computer Chronicles Internet Showcase Special
+
+
+KCSM
+
+1998-01-09 The Virtual University
+1998-01-16 Web Plug-ins
+1998-01-23 Cyber Privacy
+1998-03-27 Desktop Video
+1998-04-03 Traveling Planning
+1998-04-10 ETRE Special, Part 1
+1998-04-17 ETRE Special, Part 2
+
+1999-01-01 Mac Update
+1999-01-08
+1999-01-29 
+1999-02-12
+1999-03-05
+1999-03-19 Year 2000
+1999-04-09 Windows 98
+1999-04-16 Programming Languages
+1999-09-10
+1999-09-17
+
+2000-03-04
+2000-04-15
+2000-05-13
+2000-06-10
+2000-06-17
